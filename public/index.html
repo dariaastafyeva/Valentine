@@ -1,38 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <title>Valentine 💖</title>
+    <title>Valentine</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="styles.css" />
-</head>
+  </head>
 
-<body>
-    <span>💖</span>
-    <div class="container">
-        <img src="assets/heart.png" class="cat" alt="Cat" />
+  <body>
+    <img src="assets/peonies.png" class="decor peonies-top" />
+    <img src="assets/white-peonies.png" class="decor white-peonies-top" />
+    <img src="assets/peonies.png" class="decor peonies-top-center" />
+    <img src="assets/roses-left-top.png" class="decor roses-top-center" />
 
-        <h1 class="title">
-            <span class="name">Рома,</span><br />
-            will you be my valentine?
-        </h1>
+    <img src="assets/hand-with-heart.png" class="decor hand-heart" />
+    <img src="assets/knight.png" class="decor knight" />
+    <img src="assets/roses.png" class="decor roses" />
+    <img src="assets/roses-left-top.png" class="decor roses-left-top" />
+    <img src="assets/roses-left-top.png" class="decor roses-right-top" />
+    <img src="assets/peonies.png" class="decor peonies" />
 
+    <img src="assets/cherry-bloom.png" class="decor cherry-bloom" />
+    <img src="assets/white-peonies.png" class="decor white-peonies" />
 
-        <div id="buttons" class="buttons">
-            <button id="yes">Да 💘</button>
-            <button id="no">Нет</button>
-        </div>
+    <div class="card">
+      <img src="assets/moon.png" class="decor moon" />
+      <img src="assets/cloud.png" class="decor cloud" />
+      <img src="assets/dove.png" class="decor dove" />
+      <img src="assets/red-boy.png" class="decor red-boy" />
+      <img src="assets/white-boy.png" class="decor white-boy" />
 
-        <div id="reaction" class="hidden">
-            <img src="assets/wow.gif" alt="WOW" />
-        </div>
+      <div class="heart">
+        <span class="fleur-de-leah-regular" id="question">
+          Roma,<br />
+          will you be my<br />
+          valentine?
+        </span>
+      </div>
+
+      <div class="buttons">
+        <img src="assets/heart.png" id="yes" />
+        <img src="assets/broken-heart.png" id="no" class="shake" />
+      </div>
     </div>
 
-    <canvas id="confetti"></canvas>
-
-    <script type="module" src="main.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
-
-</body>
-
+    <script src="main.js"></script>
+  </body>
 </html>

@@ -1,94 +1,272 @@
 body {
   margin: 0;
   height: 100vh;
-  background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
-  font-family: "Comic Sans MS", "Segoe UI", cursive;
+  background: url("assets/old-paper.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Playfair Display SC", serif;
   overflow: hidden;
+}
+
+.card {
+  position: relative;
+  text-align: center;
+}
+
+.heart {
+  width: 800px;
+  height: 800px;
+  background: url("assets/heart-background.png") center / contain no-repeat;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-.container {
-  text-align: center;
-  padding-top: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.fleur-de-leah-regular {
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 80px;
+  color: #7a1c3b;
 }
-
-.title {
-  font-family: "Playfair Display", serif;
-  font-size: 42px;
-  text-align: center;
-  color: #8b1e3f;
-  margin-bottom: 60px;
-}
-
-.name {
-  font-size: 48px;
-}
-
-.cat {
-  width: 180px;
-  margin-bottom: 20px;
+.great-vibes-regular {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 60px;
+  color: #7a1c3b;
 }
 
 .buttons {
-  margin-top: 80px;
-  width: 300px;
-  height: 200px;
+  margin-top: 50px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  position: relative;
+  gap: 80px;
+  justify-content: center;
 }
 
-button {
-  font-size: 20px;
-  padding: 14px 30px;
-  border-radius: 30px;
-  border: none;
+.buttons .frame {
+  margin-top: 50px;
+  position: absolute;
+  inset: 0;
+  width: 700px;
+  pointer-events: none;
+}
+
+.buttons img {
+  width: 120px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+/* YES увеличивается */
+/* #yes.grow {
+  transform: scale(2);
+} */
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.15);
+  }
+  20% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.1);
+  }
+  40% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 #yes {
-  background: #ff5fa2;
-  color: white;
-  transition: transform 0.3s ease;
+  animation: heartbeat 1.8s infinite;
 }
 
-#no {
-  /* position: absolute; */
-  top: 50%;
-  left: 50%;
-  /* transform: translate(-50%, -50%); */
-  background: #ccc;
-  border-radius: 30px;
-  padding: 14px 30px;
-  font-size: 20px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  /* position: relative; */
+@keyframes shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-2px, 1px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(2px, -1px) rotate(1deg);
+  }
+  75% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
 }
 
-#yes.big {
-  transform: scale(1.8);
-  transition: transform 0.3s ease;
+#no.shake {
+  animation: shake 0.15s infinite;
 }
 
-.hidden {
-  display: none;
-}
-.show{
-    display: flex;
+.fade-out {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 
-#reaction img {
+/* декор */
+.decor {
+  position: absolute;
+}
+.white-peonies-top {
+  position: fixed;
+  z-index: 2;
+  transform: scaleX(-1);
+  rotate: 110deg;
+  top: -200px;
+  left: 400px;
+}
+
+.peonies-top {
+  position: fixed;
+  z-index: 2;
+  rotate: 150deg;
+  top: -400px;
+  right: 400px;
+}
+.peonies-top-center {
+  position: fixed;
+  z-index: 2;
+  rotate: 70deg;
+  top: -300px;
+  right: 700px;
+}
+.roses-top-center {
+  position: fixed;
+  z-index: 2;
+  rotate: 230deg;
+  top: -270px;
+  left: 850px;
+}
+.dove {
   width: 300px;
-  margin-top: 20px;
+  top: 50px;
+  left: -100px;
+}
+
+.cloud {
+  width: 300px;
+  top: 30px;
+  left: -550px;
+  transform: scaleX(-1);
+}
+
+.red-boy {
+  width: 500px;
+  top: 200px;
+  left: -600px;
+}
+
+.white-boy {
+  width: 500px;
+  top: 250px;
+  right: -400px;
+}
+.moon {
+  width: 300px;
+  z-index: 0;
+  right: -450px;
+  transform: scaleX(-1);
+  rotate: -20deg;
+}
+
+.roses {
+  width: 700px;
+  rotate: 45deg;
+  transform: scaleX(-1);
+  position: fixed;
+  z-index: 9;
+  bottom: -300px;
+  left: 50px;
+}
+.roses-left-top {
+  width: 600px;
+  top: -90px;
+  left: -120px;
+  rotate: 180deg;
+  position: fixed;
+  z-index: 2;
+}
+.roses-right-top {
+  width: 600px;
+  top: -150px;
+  right: -120px;
+  rotate: 160deg;
+  position: fixed;
+  transform: scaleX(-1);
+  z-index: 2;
+}
+.peonies {
+  width: 600px;
+  top: 270px;
+  right: -120px;
+  position: fixed;
+  transform: scaleX(-1);
+  z-index: 2;
+}
+.white-peonies {
+  width: 600px;
+  top: 400px;
+  left: -120px;
+  position: fixed;
+  transform: scaleX(-1);
+  z-index: 2;
+}
+.cherry-bloom {
+  position: fixed;
+  z-index: 0;
+  bottom: -250px;
+  right: 250px;
+  width: 700px;
+  rotate: -10deg;
+}
+
+.ducks {
+  width: 600px;
+  bottom: 200px;
+  right: -300px;
+  position: fixed;
+  z-index: 2;
+}
+
+.knight {
+  position: fixed;
+  bottom: 0px;
+  right: -45px;
+  width: 500px;
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.hand-heart {
+  position: fixed;
+  bottom: 0px;
+  left: -63px;
+  width: 500px;
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
